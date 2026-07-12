@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — GharSaaf</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="index.html" class="logo"><span class="dot"></span>GharSaaf</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="index.html#contact">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="signin.html" class="btn btn-ghost">Sign In</a>
+      <a href="services.html" class="btn btn-primary">Book Now</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="auth-shell">
+  <div class="wrap">
+    <div class="auth-grid">
+      <div class="auth-side">
+        <div>
+          <span class="badge badge-amber">New here?</span>
+          <h2 style="margin-top:16px;">Join GharSaaf in under a minute</h2>
+          <p>Create an account to track bookings, save addresses, and get faster checkouts every time.</p>
+          <ul>
+            <li>✓ Track every booking in one dashboard</li>
+            <li>✓ Save your address for faster rebooking</li>
+            <li>✓ Get SMS &amp; email updates on your team</li>
+          </ul>
+        </div>
+        <p style="margin-top:40px;font-size:0.82rem;">Already trusted by 500+ homes across Jaipur.</p>
+      </div>
+
+      <div class="auth-form-side">
+        <h1>Create your account</h1>
+        <p>It only takes a minute — no credit card required.</p>
+
+        <form class="auth-form" id="signupForm" novalidate>
+          <div class="field">
+            <label for="suName">Full Name</label>
+            <input type="text" id="suName" placeholder="e.g. Aagam Jain" required>
+            <div class="error-msg">Please enter your full name.</div>
+          </div>
+          <div class="field">
+            <label for="suEmail">Email Address</label>
+            <input type="email" id="suEmail" placeholder="you@example.com" required>
+            <div class="error-msg">Enter a valid email address.</div>
+          </div>
+          <div class="field">
+            <label for="suPhone">Phone Number</label>
+            <input type="tel" id="suPhone" placeholder="10-digit mobile number" maxlength="10" required>
+            <div class="error-msg">Enter a valid 10-digit number.</div>
+          </div>
+          <div class="field">
+            <label for="suPassword">Password</label>
+            <input type="password" id="suPassword" placeholder="At least 6 characters" required>
+            <div class="error-msg">Password should be at least 6 characters.</div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+        </form>
+
+        <p class="auth-foot">Already have an account? <a href="signin.html" class="forgot-link">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>

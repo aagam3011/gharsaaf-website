@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Durga Industries Service — Booking Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F3F5F1;
+    --paper: #FFFFFF;
+    --ink: #14231F;
+    --ink-soft: #4B5A55;
+    --primary: #0E3E3B;
+    --primary-light: #1B6B62;
+    --accent: #F0A831;
+    --accent-soft: #FCE7C3;
+    --line: #D8D3C4;
+    --radius: 4px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  .serif{font-family:'Fraunces', serif;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,245,241,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1180px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{display:flex; align-items:center; gap:10px;}
+  .logo-mark{
+    width:34px; height:34px; border-radius:50%;
+    background:var(--primary);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--accent); font-family:'Fraunces',serif; font-weight:700; font-size:18px;
+  }
+  .logo-text{display:flex; flex-direction:column; line-height:1.1;}
+  .logo-text .name{font-family:'Fraunces',serif; font-weight:600; font-size:15.5px;}
+  .logo-text .tag{font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft);}
+  nav.links{display:flex; gap:30px; font-size:14.5px; font-weight:500;}
+  nav.links a{color:var(--ink-soft); position:relative; padding:4px 0;}
+  nav.links a:hover{color:var(--primary);}
+  .nav-actions{display:flex; gap:10px; align-items:center;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 18px; border-radius:var(--radius);
+    font-size:14px; font-weight:600; cursor:pointer; border:1px solid transparent;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--accent); color:var(--ink);}
+  .btn-primary:hover{box-shadow:0 6px 16px rgba(240,168,49,.35);}
+  .btn-ghost{background:transparent; color:var(--primary); border:1px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--primary);}
+  .btn-dark{background:var(--primary); color:#fff;}
+  .btn-dark:hover{box-shadow:0 6px 16px rgba(14,62,59,.35);}
+
+  section{max-width:1180px; margin:0 auto; padding:88px 28px;}
+
+  /* HERO */
+  .hero{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+    padding-top:64px; padding-bottom:64px;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--primary-light); font-weight:600;
+    display:flex; align-items:center; gap:8px; margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block;}
+  .hero h1{
+    font-family:'Fraunces', serif; font-weight:600; font-size:52px; line-height:1.08;
+    letter-spacing:-.01em; color:var(--primary);
+  }
+  .hero h1 em{font-style:italic; color:var(--accent); font-weight:500;}
+  .hero p.lede{
+    margin-top:22px; font-size:17px; color:var(--ink-soft); max-width:460px;
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .trust-row{display:flex; gap:28px; margin-top:44px; flex-wrap:wrap;}
+  .trust-item{display:flex; flex-direction:column;}
+  .trust-item .num{font-family:'Fraunces',serif; font-size:26px; font-weight:600; color:var(--primary);}
+  .trust-item .lab{font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em;}
+
+  /* TICKET (signature element) */
+  .ticket{
+    background:var(--paper);
+    border-radius:10px;
+    box-shadow:0 20px 60px rgba(14,62,59,.14);
+    position:relative;
+    overflow:hidden;
+  }
+  .ticket-top{
+    padding:26px 26px 20px;
+    background:var(--primary);
+    color:#fff;
+    position:relative;
+  }
+  .ticket-top .lab{font-size:11px; letter-spacing:.1em; text-transform:uppercase; opacity:.7; font-family:'IBM Plex Mono',monospace;}
+  .ticket-top .svc{font-family:'Fraunces',serif; font-size:22px; font-weight:600; margin-top:6px;}
+  .ticket-perf{
+    position:relative; height:0;
+  }
+  .ticket-perf::before, .ticket-perf::after{
+    content:''; position:absolute; width:22px; height:22px; background:var(--bg); border-radius:50%;
+    top:-11px;
+  }
+  .ticket-perf::before{left:-11px;}
+  .ticket-perf::after{right:-11px;}
+  .ticket-dash{
+    border-top:2px dashed var(--line); margin:0 22px;
+  }
+  .ticket-body{padding:22px 26px 26px;}
+  .ticket-row{display:flex; justify-content:space-between; padding:9px 0; font-size:13.5px; border-bottom:1px dashed var(--line);}
+  .ticket-row:last-child{border-bottom:none;}
+  .ticket-row .k{color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em;}
+  .ticket-row .v{font-weight:600; text-align:right;}
+  .ticket-code{
+    margin-top:16px; padding:12px 14px; background:var(--accent-soft); border-radius:6px;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .ticket-code .k{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; color:#8a6412; letter-spacing:.06em;}
+  .ticket-code .v{font-family:'IBM Plex Mono',monospace; font-weight:700; color:#5c4109; font-size:14px;}
+
+  /* SECTION HEADERS */
+  .sec-head{max-width:600px; margin-bottom:48px;}
+  .sec-head h2{font-family:'Fraunces',serif; font-weight:600; font-size:34px; color:var(--primary); margin-top:10px;}
+  .sec-head p{color:var(--ink-soft); margin-top:12px; font-size:15.5px;}
+
+  /* SERVICES GRID */
+  .svc-grid{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;
+  }
+  .svc-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:8px;
+    padding:20px; cursor:pointer; transition:all .18s ease; position:relative;
+  }
+  .svc-card:hover{border-color:var(--primary-light); transform:translateY(-2px); box-shadow:0 10px 24px rgba(14,62,59,.08);}
+  .svc-card.selected{
+    border-color:var(--accent); background:var(--accent-soft);
+    box-shadow:0 10px 24px rgba(240,168,49,.25);
+  }
+  .svc-code{
+    display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600;
+    color:var(--primary-light); background:rgba(27,107,98,.08); padding:3px 8px; border-radius:4px;
+    letter-spacing:.05em;
+  }
+  .svc-card.selected .svc-code{color:#8a6412; background:rgba(240,168,49,.22);}
+  .svc-card h3{font-family:'Fraunces',serif; font-weight:600; font-size:16.5px; margin-top:12px;}
+  .svc-card p{font-size:12.5px; color:var(--ink-soft); margin-top:4px;}
+  .svc-check{
+    position:absolute; top:14px; right:14px; width:18px; height:18px; border-radius:50%;
+    border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center;
+  }
+  .svc-card.selected .svc-check{background:var(--accent); border-color:var(--accent);}
+  .svc-check svg{width:11px; height:11px; opacity:0; stroke:#14231F; stroke-width:3; fill:none;}
+  .svc-card.selected .svc-check svg{opacity:1;}
+
+  /* BOOKING */
+  .booking-wrap{
+    display:grid; grid-template-columns:1fr 380px; gap:40px; align-items:start;
+  }
+  .form-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:34px;
+  }
+  .form-card .lab{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--ink-soft); display:block; margin-bottom:7px;
+  }
+  .field{margin-bottom:20px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  input, select{
+    width:100%; padding:12px 14px; border:1px solid var(--line); border-radius:6px;
+    font-family:'Inter',sans-serif; font-size:14.5px; background:#fcfcfa; color:var(--ink);
+    transition:border-color .15s ease;
+  }
+  input:focus, select:focus{outline:none; border-color:var(--primary-light); box-shadow:0 0 0 3px rgba(27,107,98,.12);}
+  .selected-service-pill{
+    display:inline-flex; align-items:center; gap:8px; background:var(--accent-soft); padding:8px 14px;
+    border-radius:20px; font-size:13.5px; font-weight:600; color:#5c4109; margin-bottom:22px;
+  }
+  .selected-service-pill .dot{width:6px; height:6px; border-radius:50%; background:var(--accent);}
+  .submit-btn{width:100%; justify-content:center; padding:14px; font-size:15px; margin-top:6px;}
+
+  .side-note{
+    background:var(--primary); color:#fff; border-radius:10px; padding:26px;
+  }
+  .side-note h4{font-family:'Fraunces',serif; font-size:17px; font-weight:600; margin-bottom:10px;}
+  .side-note p{font-size:13.5px; opacity:.85; line-height:1.6;}
+  .side-note .step{display:flex; gap:12px; margin-top:16px; align-items:flex-start;}
+  .side-note .step .n{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; background:rgba(255,255,255,.14);
+    width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px;
+  }
+  .side-note .step p{font-size:13px; opacity:.9;}
+
+  /* CONFIRMATION */
+  #confirmation{display:none;}
+  .confirm-wrap{max-width:460px; margin:0 auto; text-align:center;}
+  .confirm-icon{
+    width:56px; height:56px; border-radius:50%; background:var(--accent-soft); color:#8a6412;
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+  }
+  .confirm-wrap h2{font-family:'Fraunces',serif; font-size:28px; color:var(--primary); font-weight:600;}
+  .confirm-wrap p.sub{color:var(--ink-soft); margin-top:8px; font-size:14.5px;}
+
+  /* ADMIN TEASER */
+  .admin-teaser{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:30px 34px; display:flex; align-items:center; justify-content:space-between; gap:24px;
+    flex-wrap:wrap;
+  }
+  .admin-teaser .l h3{font-family:'Fraunces',serif; font-size:19px; color:var(--primary); font-weight:600;}
+  .admin-teaser .l p{font-size:13.5px; color:var(--ink-soft); margin-top:6px; max-width:480px;}
+  .admin-badge{font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-soft);}
+
+  footer{
+    border-top:1px solid var(--line); margin-top:20px;
+  }
+  .foot-wrap{
+    max-width:1180px; margin:0 auto; padding:34px 28px; display:flex; justify-content:space-between;
+    align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:var(--ink-soft);
+  }
+
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr;}
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .booking-wrap{grid-template-columns:1fr;}
+    nav.links{display:none;}
+    .hero h1{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">
+      <div class="logo-mark">D</div>
+      <div class="logo-text">
+        <span class="name">Durga Industries</span>
+        <span class="tag">Home Services</span>
+      </div>
+    </div>
+    <nav class="links">
+      <a href="#top">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Our Services</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <span class="btn btn-ghost" onclick="alert('Prototype note: Sign In screen — Email, Password, Forgot password')">Sign In</span>
+      <span class="btn btn-primary" onclick="alert('Prototype note: Sign Up screen — Name, Email, Password, Phone')">Sign Up</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div>
+    <div class="eyebrow"><span class="dot"></span> Trusted home services, on demand</div>
+    <h1>Book a cleaner<br>the way you'd<br><em>book a flight.</em></h1>
+    <p class="lede">Pick a service, choose your slot, and get a confirmed booking — with a real ticket, a real time, and a team on the way.</p>
+    <div class="hero-actions">
+      <a href="#services" class="btn btn-dark">Explore services →</a>
+      <a href="#booking" class="btn btn-ghost">Book directly</a>
+    </div>
+    <div class="trust-row">
+      <div class="trust-item"><span class="num">14</span><span class="lab">Services live</span></div>
+      <div class="trust-item"><span class="num">4.8★</span><span class="lab">Avg. rating</span></div>
+      <div class="trust-item"><span class="num">45 min</span><span class="lab">Avg. response</span></div>
+    </div>
+  </div>
+
+  <div class="ticket">
+    <div class="ticket-top">
+      <div class="lab">Sample booking</div>
+      <div class="svc">Sofa Cleaning</div>
+    </div>
+    <div class="ticket-perf"></div>
+    <div class="ticket-dash"></div>
+    <div class="ticket-body">
+      <div class="ticket-row"><span class="k">Customer</span><span class="v">Ananya Sharma</span></div>
+      <div class="ticket-row"><span class="k">Slot</span><span class="v">14 Jul, 11:00 AM</span></div>
+      <div class="ticket-row"><span class="k">Address</span><span class="v">C-204, Malviya Nagar</span></div>
+      <div class="ticket-row"><span class="k">Status</span><span class="v" style="color:#1B6B62;">Confirmed</span></div>
+      <div class="ticket-code">
+        <span class="k">Booking ID</span>
+        <span class="v">DIS-9042</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="dot"></span> Our services</div>
+    <h2>Every service, a code you can track.</h2>
+    <p>Tap a service to select it — it carries straight through to your booking ticket below, just like a real order line.</p>
+  </div>
+
+  <div class="svc-grid" id="svcGrid">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<section id="booking">
+  <div class="sec-head">
+    <div class="eyebrow"><span class="dot"></span> Booking form</div>
+    <h2>Fill in your details.</h2>
+    <p>This becomes your confirmation ticket — the same one your team sees on the admin side.</p>
+  </div>
+
+  <div class="booking-wrap" id="bookingWrap">
+    <div class="form-card" id="formCard">
+      <div class="selected-service-pill" id="selectedPill"><span class="dot"></span> <span id="selectedName">No service selected yet</span></div>
+
+      <form id="bookingForm">
+        <div class="field">
+          <label class="lab">Customer name</label>
+          <input type="text" placeholder="e.g. Ananya Sharma" required id="fName">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="lab">Mobile number</label>
+            <input type="tel" placeholder="10-digit mobile" required id="fPhone" pattern="[0-9]{10}">
+          </div>
+          <div class="field">
+            <label class="lab">Preferred date</label>
+            <input type="date" required id="fDate">
+          </div>
+        </div>
+        <div class="field">
+          <label class="lab">Full address</label>
+          <input type="text" placeholder="House / street / area, Jaipur" required id="fAddress">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label class="lab">Slot time</label>
+            <select id="fSlot" required>
+              <option value="">Select a time</option>
+              <option>9:00 AM – 11:00 AM</option>
+              <option>11:00 AM – 1:00 PM</option>
+              <option>2:00 PM – 4:00 PM</option>
+              <option>4:00 PM – 6:00 PM</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lab">Selected service</label>
+            <input type="text" id="fService" readonly style="background:#f1f0eb; color:var(--ink-soft);">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn">Confirm booking →</button>
+      </form>
+    </div>
+
+    <div class="side-note">
+      <h4>How this flow works</h4>
+      <p>Same customer journey as the roadmap — auth, service pick, booking, confirmation.</p>
+      <div class="step"><span class="n">1</span><p>Customer signs up or signs in.</p></div>
+      <div class="step"><span class="n">2</span><p>Selects a service from the grid above.</p></div>
+      <div class="step"><span class="n">3</span><p>Fills the booking ticket with slot & address.</p></div>
+      <div class="step"><span class="n">4</span><p>Gets an instant SMS/email confirmation.</p></div>
+      <div class="step"><span class="n">5</span><p>Admin panel assigns a team & tracks status.</p></div>
+    </div>
+  </div>
+
+  <div id="confirmation">
+    <div class="confirm-wrap">
+      <div class="confirm-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12l5 5L20 6"/></svg>
+      </div>
+      <h2>Booking confirmed!</h2>
+      <p class="sub">A confirmation SMS and email are on the way. Here's your ticket:</p>
+    </div>
+
+    <div class="ticket" style="max-width:420px; margin:32px auto 0;">
+      <div class="ticket-top">
+        <div class="lab">Confirmed booking</div>
+        <div class="svc" id="confSvc">Service name</div>
+      </div>
+      <div class="ticket-perf"></div>
+      <div class="ticket-dash"></div>
+      <div class="ticket-body">
+        <div class="ticket-row"><span class="k">Customer</span><span class="v" id="confName">—</span></div>
+        <div class="ticket-row"><span class="k">Slot</span><span class="v" id="confSlot">—</span></div>
+        <div class="ticket-row"><span class="k">Address</span><span class="v" id="confAddress">—</span></div>
+        <div class="ticket-row"><span class="k">Status</span><span class="v" style="color:#1B6B62;">Confirmed</span></div>
+        <div class="ticket-code">
+          <span class="k">Booking ID</span>
+          <span class="v" id="confId">—</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:28px;">
+      <span class="btn btn-ghost" onclick="resetFlow()">Book another service</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="admin-teaser">
+    <div class="l">
+      <span class="admin-badge">Backend · Not shown in this prototype</span>
+      <h3>An admin panel runs behind every booking.</h3>
+      <p>Every ticket created here lands in a backend dashboard where your team views bookings, assigns staff, and tracks job status in real time.</p>
+    </div>
+    <span class="btn btn-dark" onclick="alert('Prototype note: Admin panel — view bookings, assign team, track status. Can be built as the next milestone.')">See admin scope</span>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-wrap">
+    <span>Durga Industries Service Pvt Ltd — click-through prototype</span>
+    <span class="mono">Built for client review · not a live booking system</span>
+  </div>
+</footer>
+
+<script>
+  const services = [
+    ["FLC","Flat Cleaning","Full apartment deep clean"],
+    ["CPT","Carpet Cleaning","Deep wash & stain removal"],
+    ["KTC","Kitchen Cleaning","Platform, sink & tiles"],
+    ["HSC","House Cleaning","Full home, top to bottom"],
+    ["APC","Appliances Clean","AC, geyser & more"],
+    ["WSH","Washroom Clean","Full sanitization"],
+    ["BTH","Bathroom Clean","Tiles & fittings shine"],
+    ["TNK","Tank Cleaning","Overhead / sump tank"],
+    ["UTK","Tanki Cleaning","Underground tank"],
+    ["GLS","Glass Cleaning","Windows, inside & out"],
+    ["CHR","Chair Cleaning","Office & home seating"],
+    ["SFA","Sofa Cleaning","Fabric & leather care"],
+    ["FRD","Fridge Cleaning","Interior + coils"],
+    ["CHM","Chimni Cleaning","Kitchen chimney degrease"],
+  ];
+
+  const grid = document.getElementById('svcGrid');
+  services.forEach(([code, name, desc], i) => {
+    const card = document.createElement('div');
+    card.className = 'svc-card';
+    card.dataset.name = name;
+    card.innerHTML = `
+      <div class="svc-check"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div>
+      <span class="svc-code">${code}</span>
+      <h3>${name}</h3>
+      <p>${desc}</p>
+    `;
+    card.addEventListener('click', () => selectService(card, name));
+    grid.appendChild(card);
+  });
+
+  function selectService(card, name){
+    document.querySelectorAll('.svc-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    document.getElementById('selectedName').textContent = name;
+    document.getElementById('fService').value = name;
+    document.getElementById('bookingWrap').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const service = document.getElementById('fService').value;
+    if(!service){ alert('Please select a service from the grid above first.'); return; }
+
+    const name = document.getElementById('fName').value;
+    const address = document.getElementById('fAddress').value;
+    const date = document.getElementById('fDate').value;
+    const slot = document.getElementById('fSlot').value;
+    const id = 'DIS-' + Math.floor(1000 + Math.random()*9000);
+
+    document.getElementById('confSvc').textContent = service;
+    document.getElementById('confName').textContent = name;
+    document.getElementById('confAddress').textContent = address;
+    document.getElementById('confSlot').textContent = (date || '—') + ', ' + (slot || '—');
+    document.getElementById('confId').textContent = id;
+
+    document.getElementById('bookingWrap').style.display = 'none';
+    document.getElementById('confirmation').style.display = 'block';
+    document.getElementById('confirmation').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  function resetFlow(){
+    document.getElementById('bookingForm').reset();
+    document.getElementById('fService').value = '';
+    document.getElementById('selectedName').textContent = 'No service selected yet';
+    document.querySelectorAll('.svc-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('confirmation').style.display = 'none';
+    document.getElementById('bookingWrap').style.display = 'grid';
+    document.getElementById('services').scrollIntoView({behavior:'smooth'});
+  }
+</script>
+
+</body>
+</html>

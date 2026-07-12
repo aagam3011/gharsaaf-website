@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Service — GharSaaf</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="index.html" class="logo"><span class="dot"></span>GharSaaf</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About Us</a>
+      <a href="services.html" class="active">Our Services</a>
+      <a href="index.html#contact">Contact Us</a>
+      <a href="signin.html" class="btn btn-ghost">Sign In</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="signin.html" class="btn btn-ghost">Sign In</a>
+      <a href="services.html" class="btn btn-primary">Book Now</a>
+    </div>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Step 2 of 3</span>
+    <h1>Confirm your booking details</h1>
+    <p>Fill in your details below and we'll assign a verified team for your selected slot.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:48px;">
+  <div class="wrap booking-grid">
+
+    <form class="form-shell" id="bookingForm" novalidate>
+      <input type="hidden" id="svcInput" value="">
+
+      <div class="field">
+        <label for="custName">Full Name</label>
+        <input type="text" id="custName" placeholder="e.g. Aagam Jain" required>
+        <div class="error-msg">Please enter your name.</div>
+      </div>
+
+      <div class="field">
+        <label for="custMobile">Mobile Number</label>
+        <input type="tel" id="custMobile" placeholder="10-digit mobile number" maxlength="10" required>
+        <div class="error-msg">Enter a valid 10-digit mobile number.</div>
+      </div>
+
+      <div class="field">
+        <label for="custAddress">Full Address</label>
+        <textarea id="custAddress" rows="3" placeholder="Flat / House no., Street, Landmark, City, Pincode" required></textarea>
+        <div class="error-msg">Please enter your full address.</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="slotDate">Preferred Date</label>
+          <input type="date" id="slotDate" required>
+          <div class="error-msg">Please pick a date.</div>
+        </div>
+        <div class="field">
+          <label for="slotTime">Preferred Time Slot</label>
+          <select id="slotTime" required>
+            <option value="">Select a time</option>
+            <option>09:00 AM – 11:00 AM</option>
+            <option>11:00 AM – 01:00 PM</option>
+            <option>02:00 PM – 04:00 PM</option>
+            <option>04:00 PM – 06:00 PM</option>
+          </select>
+          <div class="error-msg">Please pick a time slot.</div>
+        </div>
+      </div>
+
+      <div class="checkbox-row" style="margin-bottom:22px;">
+        <input type="checkbox" id="agreeTerms" checked>
+        <label for="agreeTerms" style="margin:0;font-weight:400;">I agree to be contacted regarding this booking via SMS/email.</label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+    </form>
+
+    <aside class="svc-summary card" style="padding:28px;">
+      <span class="tag-line">Selected Service</span>
+      <h3 id="svcLabel">Choose a service</h3>
+      <p>A GharSaaf professional will bring all required equipment and eco-friendly cleaning supplies.</p>
+      <div class="price-row"><span>Estimated starting price</span><strong>Confirmed after inspection</strong></div>
+      <div class="help-box">Need to change the service? <a href="services.html" style="text-decoration:underline;font-weight:600;">Go back to services →</a></div>
+    </aside>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a href="index.html" class="logo" style="color:var(--white);"><span class="dot"></span>GharSaaf</a>
+      <p style="margin-top:14px;max-width:260px;color:rgba(255,255,255,0.65);font-size:0.9rem;">Professional home &amp; office cleaning, booked online, delivered by verified local teams.</p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="index.html#about">About Us</a>
+      <a href="services.html">Our Services</a>
+      <a href="index.html#contact">Contact Us</a>
+    </div>
+    <div>
+      <h4>Account</h4>
+      <a href="signin.html">Sign In</a>
+      <a href="signup.html">Create Account</a>
+      <a href="dashboard.html">My Dashboard</a>
+    </div>
+    <div>
+      <h4>Get in touch</h4>
+      <a href="tel:+911234567890">+91 12345 67890</a>
+      <a href="mailto:hello@gharsaaf.in">hello@gharsaaf.in</a>
+      <a href="#">Jaipur, Rajasthan</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 GharSaaf. All rights reserved.</span>
+    <span>Made for a cleaner, saaf-suthra India.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
